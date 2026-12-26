@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+  --pink: #ff7fa5;
+  --deep-pink: #e85d88;
+  --ink: #624553;
+  --soft: #fff4f7;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: var(--ink);
+  font-family: 'Nunito', sans-serif;
+  background:
+    radial-gradient(circle at 12% 15%, #ffe0eb 0 8%, transparent 9%),
+    radial-gradient(circle at 90% 80%, #ffe8d9 0 10%, transparent 11%),
+    linear-gradient(135deg, #fff1f5, #fce8f0 55%, #fff5eb);
+  overflow-x: hidden;
+}
+.sparkles {
+  position: fixed;
+  top: 7%;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: #ee9ab5;
+  letter-spacing: 18px;
+  font-size: 20px;
+  pointer-events: none;
+}
+.card {
+  width: min(100%, 520px);
+  min-height: 610px;
+  padding: 30px 30px 22px;
+  border: 1px solid #ffffff;
+  border-radius: 30px;
+  background: rgba(255,255,255,.88);
+  box-shadow: 0 22px 70px rgba(169, 91, 119, .16);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  backdrop-filter: blur(10px);
+}
+.top-note { color: #c47b95; font-size: 13px; font-weight: 800; letter-spacing: 1px; }
+.page { display: none; animation: appear .45s ease both; }
+.page.active { display: block; }
+.emoji { font-size: 68px; margin: 24px 0 10px; }
+.eyebrow { color: #d98aa5; font-size: 11px; font-weight: 800; letter-spacing: 2px; }
+h1 {
+  margin: 10px 0 14px;
+  color: #9f526f;
+  font: 700 clamp(30px, 7vw, 42px)/1.15 'Playfair Display', serif;
+}
+.message { max-width: 390px; margin: 0 auto 28px; color: #765e69; font-size: 16px; line-height: 1.8; }
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 25px;
+  color: white;
+  background: linear-gradient(135deg, #ff9fba, #ed6f98);
+  box-shadow: 0 8px 18px rgba(232, 93, 136, .22);
+  font: 800 15px 'Nunito', sans-serif;
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+}
+button:hover { transform: translateY(-2px); box-shadow: 0 11px 22px rgba(232, 93, 136, .28); }
+button:active { transform: scale(.97); }
+button:focus-visible { outline: 3px solid #9f526f; outline-offset: 4px; }
+button span { margin-left: 8px; }
+.footer { color: #c28ba0; font-size: 12px; margin-top: 22px; }
+.forgive-btn { margin: 0 auto 18px; }
+.progress-track {
+  width: min(100%, 330px);
+  height: 18px;
+  margin: 0 auto 10px;
+  border-radius: 30px;
+  overflow: hidden;
+  background: #f8dce6;
+  border: 3px solid #fff0f5;
+}
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: repeating-linear-gradient(45deg, #ff8eae, #ff8eae 10px, #ffb2c7 10px, #ffb2c7 20px);
+  transition: width .25s ease;
+}
+.tap-count { margin: 8px 0; color: #b15f7d; font-weight: 800; }
+.closing-line { min-height: 44px; margin: 12px auto; font-size: 14px; color: #80616f; }
+.back-btn { padding: 9px 18px; color: #b45e7c; background: #fff0f5; box-shadow: none; font-size: 13px; }
+@keyframes appear { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 480px) {
+  body { padding: 14px; }
+  .card { min-height: 590px; padding: 24px 19px 18px; }
+  .emoji { font-size: 58px; margin-top: 30px; }
+  .message { font-size: 15px; }
+}
